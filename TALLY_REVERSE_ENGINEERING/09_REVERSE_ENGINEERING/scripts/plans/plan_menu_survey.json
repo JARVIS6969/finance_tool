@@ -1,0 +1,12 @@
+[
+  { "name": "30_gateway_back", "action": "key", "keys": "{ESC}", "wait_ms": 1100 },
+  { "name": "31_chart_of_accounts", "action": "click", "x": 1122, "y": 381, "wait_ms": 1500 },
+  { "name": "32_back_to_gateway", "action": "key", "keys": "{ESC}", "wait_ms": 1100 },
+  { "name": "33_help_menu", "action": "click", "x": 1577, "y": 68, "wait_ms": 1500 },
+  { "name": "34_back_from_help", "action": "key", "keys": "{ESC}", "wait_ms": 1100 },
+  { "name": "35_company_menu", "action": "click", "x": 262, "y": 69, "wait_ms": 1500 },
+  { "name": "36_back_from_company", "action": "key", "keys": "{ESC}", "wait_ms": 1100 },
+  { "name": "37_data_menu", "action": "click", "x": 366, "y": 69, "wait_ms": 1500 },
+  { "name": "38_back_from_data", "action": "key", "keys": "{ESC}", "wait_ms": 1100 },
+  { "name": "39_exchange_menu", "action": "click", "x": 506, "y": 69, "wait_ms": 1500 }
+]

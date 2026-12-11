@@ -1,0 +1,20 @@
+[
+  { "name": "50_help_menu", "action": "click", "x": 1577, "y": 68, "wait_ms": 1800 },
+  { "name": "51_back_help", "action": "key", "keys": "{ESC}", "wait_ms": 1600 },
+  { "name": "52_company_menu", "action": "click", "x": 262, "y": 69, "wait_ms": 1800 },
+  { "name": "53_back_company", "action": "key", "keys": "{ESC}", "wait_ms": 1600 },
+  { "name": "54_data_menu", "action": "click", "x": 366, "y": 69, "wait_ms": 1800 },
+  { "name": "55_back_data", "action": "key", "keys": "{ESC}", "wait_ms": 1600 },
+  { "name": "56_exchange_menu", "action": "click", "x": 506, "y": 69, "wait_ms": 1800 },
+  { "name": "57_back_exchange", "action": "key", "keys": "{ESC}", "wait_ms": 1600 },
+  { "name": "58_goto_menu", "action": "click", "x": 775, "y": 69, "wait_ms": 1800 },
+  { "name": "59_back_goto", "action": "key", "keys": "{ESC}", "wait_ms": 1600 },
+  { "name": "60_import_menu", "action": "click", "x": 1081, "y": 69, "wait_ms": 1800 },
+  { "name": "61_back_import", "action": "key", "keys": "{ESC}", "wait_ms": 1600 },
+  { "name": "62_export_menu", "action": "click", "x": 1208, "y": 69, "wait_ms": 1800 },
+  { "name": "63_back_export", "action": "key", "keys": "{ESC}", "wait_ms": 1600 },
+  { "name": "64_share_menu", "action": "click", "x": 1338, "y": 69, "wait_ms": 1800 },
+  { "name": "65_back_share", "action": "key", "keys": "{ESC}", "wait_ms": 1600 },
+  { "name": "66_print_menu", "action": "click", "x": 1464, "y": 69, "wait_ms": 1800 },
+  { "name": "67_back_print", "action": "key", "keys": "{ESC}", "wait_ms": 1600 }
+]
