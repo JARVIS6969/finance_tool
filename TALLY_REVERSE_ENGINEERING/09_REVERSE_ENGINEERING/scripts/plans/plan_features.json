@@ -1,0 +1,8 @@
+[
+  { "name": "85_cancel_quit", "action": "key", "keys": "{ESC}", "wait_ms": 1400 },
+  { "name": "86_company_menu", "action": "click", "x": 262, "y": 69, "wait_ms": 1600 },
+  { "name": "87_company_features", "action": "click", "x": 310, "y": 505, "wait_ms": 2200 },
+  { "name": "88_features_view", "action": "key", "keys": "{DOWN}", "wait_ms": 900 },
+  { "name": "89_features_back", "action": "key", "keys": "{ESC}", "wait_ms": 1500 },
+  { "name": "90_gateway_restored", "action": "key", "keys": "{ESC}", "wait_ms": 1500 }
+]

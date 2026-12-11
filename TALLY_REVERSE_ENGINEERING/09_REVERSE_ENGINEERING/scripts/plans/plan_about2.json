@@ -1,0 +1,7 @@
+[
+  { "name": "80_help", "action": "click", "x": 1577, "y": 68, "wait_ms": 1600 },
+  { "name": "81_about_click1", "action": "click", "x": 1471, "y": 378, "wait_ms": 1200 },
+  { "name": "82_about_click2", "action": "click", "x": 1471, "y": 378, "wait_ms": 2600 },
+  { "name": "83_about_esc", "action": "key", "keys": "{ESC}", "wait_ms": 1400 },
+  { "name": "84_back_gateway", "action": "key", "keys": "{ESC}", "wait_ms": 1400 }
+]

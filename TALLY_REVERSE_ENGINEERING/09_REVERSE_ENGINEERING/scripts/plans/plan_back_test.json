@@ -1,0 +1,5 @@
+[
+  { "name": "40_esc_on_list_screen", "action": "key", "keys": "{ESC}", "wait_ms": 1200 },
+  { "name": "41_q_on_list_screen", "action": "key", "keys": "q", "wait_ms": 1200 },
+  { "name": "42_after_q", "action": "key", "keys": "{ESC}", "wait_ms": 1200 }
+]
