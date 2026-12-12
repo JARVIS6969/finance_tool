@@ -4,7 +4,7 @@
 **Reference system:** TallyPrime (installed build identified below)
 **Environment:** Windows 11 host, single company `ABC Trader`, Educational/licence-tagged build
 **Method:** UI black-box observation (screens, menus, navigation, static install metadata). No database/API-level reverse engineering. No master/voucher mutation.
-**Last updated:** 2026-12-11 (session 1)
+**Last updated:** 2026-12-12 (session 2)
 
 ---
 
@@ -48,12 +48,12 @@ Legend: ✅ documented with screenshot evidence · 🟡 partially observed · �
 | 13 | Print / Invoice Templates | ✅ | `66` | |
 | 14 | Ledger masters + opening balances | ⬜ | — | Next module |
 | 15 | Groups & subgroups | ⬜ | — | |
-| 16 | Voucher entry (all 12 types) | ⬜ | — | Requires approval for creation |
+| 16 | Voucher entry (24 voucher types discovered) | ⬜ | `Evidence/013` | Requires approval for creation |
 | 17 | Inventory (stock groups/items/godowns/batches) | ⬜ | — | |
 | 18 | GST configuration & transactions | ⬜ | — | Menu presence only |
 | 19 | Financial reports (BS/P&L/TB/Day Book) | ⬜ | — | Menu presence only |
 | 20 | Banking / reconciliation detail | ⬜ | — | Sub-menu only |
-| 21 | Payroll | ⬜ | — | Not visible in this company's menu |
+| 21 | Payroll | 🟡 | `Evidence/013` | `Payroll` + `Attendance` voucher types exist; no payroll menu observed |
 | 22 | Cost centres / budgets | ⬜ | — | Budgets/Scenarios in master list |
 | 23 | Security & access control | ⬜ | — | Menu presence only |
 | 24 | Data store & integration surface | 🟡 | §5 | File layout + ports observed |
@@ -66,13 +66,20 @@ Legend: ✅ documented with screenshot evidence · 🟡 partially observed · �
 |---|---|
 | Company name | `ABC Trader` |
 | Period | `1-Apr-26` → `31-Mar-27` |
-| Current date (in-app) | `Thursday, 2-Apr-2026` |
+| Current date (in-app) | `Friday, 31-Jul-2026` (session 2; movable working date — see A05) |
 | Date of last entry | `31-Jul-26` |
 | Company flags | `(e) (Schedule Backup)` |
 | Status bar | `(e) Data exceptions exist` |
 | Companies loaded | 1 |
+| Voucher types | 24 (observed, session 2) |
+| Reserved groups | 28 (15 primary + 13 sub-groups) |
+| Ledgers | 26 (incl. Input/Output CGST + SGST) |
+| Stock items | 5 (IT peripherals) |
+| Godowns | 1 (`Main Location`) |
 
-> The in-app date advanced from `1-Apr-2026` to `2-Apr-2026` during session 1 (cause not established — see `09_REVERSE_ENGINEERING/Unverified_Assumptions.md` §A1). Host clock is unrelated (2026-12-11).
+> The in-app date read `1-Apr-2026`, then `2-Apr-2026` (session 1), then `31-Jul-2026` = `DATE OF LAST ENTRY` (session 2). Most likely a **movable working date**, not the host clock (2026-12-12) — see `09_REVERSE_ENGINEERING/Unverified_Assumptions.md` A05.
+>
+> Master counts above come from the read-only HTTP export (`09_REVERSE_ENGINEERING/Evidence/`), not from screen transcription. Some exports (`List of Units`, `Trial Balance`, `Balance Sheet`) timed out and are still pending.
 
 ---
 
@@ -118,23 +125,29 @@ C:\Users\Public\TallyPrimeEditLog\data\100000\   (25 files, company data store)
 
 ---
 
-## 6. Unverified assumptions (short list — see detail file)
+## 6. Unverified assumptions (short list — full register in `09_REVERSE_ENGINEERING/Unverified_Assumptions.md`)
 
-- A1 In-app Gateway date advanced by itself during navigation.
-- A2 `(e)` prefixes denote an *error/exception* state rather than an edition marker.
-- A3 "Educational" mode imposes voucher/date limits (not observed).
-- A4 Payroll is absent because the feature is disabled at company level.
-- A5 Mouse coordinates are stable across sessions (window not resized).
+- A01 Installed build is `1.1.7.2 TallyPrime Edit Log`, **not confirmed** to be "7.0".
+- A02 "Educational" edition limits are assumed but not tested.
+- A03 `(e)` is read as an exception marker, not an edition tag.
+- A05 The Gateway "current date" is a movable working date (observed 1-Apr → 2-Apr → 31-Jul-2026).
+- A09 Click coordinates are **not** stable across sessions (window opened 1728×972 in session 1, 1920×1080 in session 2).
+- A15 Dr/Cr sign convention of XML `OPENINGBALANCE` is unconfirmed (test data appears inverted).
+- A18 **Refuted:** the build exposes **24** voucher types (incl. Payroll, Attendance, Sales/Purchase Order, Job Work, Memorandum), not the 12 listed in the brief.
+- A31 Payroll and order **voucher types exist**; cost centres / interest remain unobserved. "Not in the menu" ≠ "not in the product".
+- A25 GST registration for `ABC Trader` is unconfirmed.
+- A31b Cost centres, categories and interest calculation remain unobserved in this company (no menu surface, no exported masters).
 
 ---
 
 ## 7. Next recommended action
 
-1. **Approve a sandbox company** (`RE_CONSULTING`) for controlled voucher creation — required before transaction modules can be documented honestly. *(Blocked pending user approval.)*
-2. Capture **F1 → About** and **F1 → Settings** flyouts; resolve the version question (task #7).
-3. Capture **Ledger list + Ledger creation form** (read-only "Alter" view of an existing ledger) → `02_ACCOUNTING/Ledger_Management.md`.
-4. Capture **Balance Sheet / P&L / Trial Balance / Day Book** for `ABC Trader` and record the exact column sets and drill-down labels → `06_REPORTING/*`.
-5. Capture **Voucher Type list** (Chart of Accounts → Voucher Types) — this is a read-only way to enumerate all 12+ voucher classes *without* creating transactions. **Highest value / lowest risk next step.**
+1. **Resolve the version** — capture `F1 → About`; record the exact release line (blocker Q1).
+2. **Capture F11 Company Features read-only** — explains payroll, cost centres, interest, orders and GST gaps in one step (blocker Q2). *Do not change toggles.*
+3. **Enumerate masters from the UI** — the *names* are already known from export (`013` voucher types, `011` groups, `012` ledgers); what is missing is the **field-level detail** (ledger parent/opening balance, voucher numbering series, stock item unit/valuation). Open read-only **Alter** views and capture them (blocker Q3).
+4. **Capture the five financial reports** (Balance Sheet, P&L, Trial Balance, Day Book, Stock Summary) and record columns/filters.
+5. **Approve a sandbox company** for controlled voucher posting — the only way Q4 (validation, posting, cancellation, edit log) can move from `[UNVERIFIED]` to `[OBSERVED]`.
+6. Re-verify the HTTP/XML gateway after restart — the export worker wedged in session 2; restart recovers it.
 
 ---
 
@@ -143,3 +156,40 @@ C:\Users\Public\TallyPrimeEditLog\data\100000\   (25 files, company data store)
 | Session | Date | Scope | Outcome |
 |---|---|---|---|
 | 1 | 2026-12-11 | Initial reconnaissance: gateway, 9 top menus, Go To, Display More Reports, Chart of Accounts, Banking, install/data layout | Docs scaffolded, 20 screenshots, control harness built |
+| 2 | 2026-12-12 | Relaunch + observation-channel hardening; **09_REVERSE_ENGINEERING completed** (assumption register + 7 workflow diagrams) | OCR harness (`ocr_screen.ps1`), read-only HTTP export verified, 38 open assumptions registered |
+
+---
+
+## 9. Documentation coverage (file-level)
+
+| Folder | Required by brief | Present | Status |
+|---|---|---|---|
+| `01_PRODUCT_OVERVIEW` | 3 | 3 | ✅ complete |
+| `02_ACCOUNTING` | 4 | 0 | ⬜ pending |
+| `03_TRANSACTIONS` | 7 | 0 | ⬜ pending |
+| `04_INVENTORY` | 4 | 0 | ⬜ pending |
+| `05_TAXATION` | 3 | 0 | ⬜ pending |
+| `06_REPORTING` | 4 | 0 | ⬜ pending |
+| `07_OTHER_MODULES` | 5 | 0 | ⬜ pending |
+| `08_TECHNICAL_ANALYSIS` | 6 | 0 | ⬜ pending |
+| `09_REVERSE_ENGINEERING` | 3 + Screenshots + Diagrams | 3 + Screenshots + 8 | ✅ complete (`Observations`, `Limitations`, `Unverified_Assumptions`; `Workflow_Diagrams/` README + 7 diagrams; `Evidence/` README + 7 files) |
+| `10_REQUIREMENTS` | 5 | 0 | ⬜ pending |
+| Root | `MASTER_PROGRESS.md` | 1 | ✅ maintained |
+
+**Session-2 evidence additions**
+
+- `Screenshots/100_relaunch_state.png`, `101_after_export.png`, `102_post_restart.png` (Licence/EDU screen), `103_after_edu_continue.png`
+- `09_REVERSE_ENGINEERING/scripts/ocr_screen.ps1` (Windows OCR, returns text + bounding boxes)
+- `09_REVERSE_ENGINEERING/scripts/tally_export.ps1` (read-only Export Data helper)
+- `09_REVERSE_ENGINEERING/Evidence/` — 6 read-only exports (companies, groups, ledgers, voucher types, stock items, godowns) + `README.md` + sanitized groups copy
+- `09_REVERSE_ENGINEERING/Workflow_Diagrams/` — README + 7 diagrams; all 9 Mermaid blocks validated with `mermaid@11` (`ALL MERMAID BLOCKS PARSE`)
+
+**Session-2 findings that change the requirements baseline**
+
+1. **24 voucher types**, not 12 — includes Payroll, Attendance, Sales/Purchase Order, Job Work In/Out, Reversing Journal, Memorandum, Material In/Out, Rejections In/Out, Delivery/Receipt Note, Physical Stock, Stock Journal.
+2. **28 reserved groups / 15 primaries** — classification is driven by a group tree with a `\u0004 Primary` sentinel, not by four fixed accounting types.
+3. **GST posture is partial** — CGST/SGST input/output ledgers exist; **no IGST ledger**, so inter-state support is not demonstrated.
+4. **Tally's exported "XML" is not well-formed** (raw `0x03` separators) — integration must sanitize.
+5. **Company is likely a trading business** — 5 IT-peripheral stock items, 1 godown `Main Location`.
+6. **`F1 → About` still unopened** → build identity remains the top evidence gap.
+
